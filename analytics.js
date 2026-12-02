@@ -133,3 +133,17 @@ vsEnsureAnalytics();
   capture();
   window.vsSource = read;
 })();
+
+// Клик «Позвонить»: любая ссылка tel: на любой странице (EN/RU/ES). Один делегированный
+// слушатель вместо правки 228 ссылок. Событие уходит в GA4 как phone_click; в GA4 его
+// нужно один раз отметить ключевым событием.
+document.addEventListener('click', function (e) {
+  try {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (!a || !window.gtag) return;
+    window.gtag('event', 'phone_click', {
+      event_category: 'engagement',
+      event_label: (location.pathname || '/').replace(/\.html$/i, '').slice(0, 100)
+    });
+  } catch (_) {}
+}, true);
