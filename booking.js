@@ -1588,7 +1588,7 @@
     }
     if (act === 'master') { state.masterId = t.dataset.id || null; return maybeLengthThenTime(); }
     if (act === 'length') { state.length = t.dataset.id; return loadTime(); }
-    if (act === 'day') { state.selectedDay = t.dataset.id; return renderTime(); }
+    if (act === 'day') { state.selectedDay = t.dataset.id; renderTime(); return scrollToTimes(); }
     if (act === 'month') { return goMonth(+t.dataset.dir); }
     if (act === 'slot') {
       const day = t.dataset.day;
@@ -1682,10 +1682,26 @@
    * scrollIntoView прижал бы верх меню прямо под неё, и заголовок был бы закрыт.
    */
   function scrollToMenu() {
+    scrollBelowHeader(root);
+  }
+
+  /**
+   * На телефоне время стоит под календарём, за краем экрана: человек нажимает
+   * день и не понимает, что ниже появились часы. Подводим страницу к ним.
+   * На компьютере с мышью не трогаем.
+   */
+  function scrollToTimes() {
+    if (!window.matchMedia || !window.matchMedia('(max-width: 600px), (pointer: coarse)').matches) return;
+    const times = root.querySelector('.bk-day-slots');
+    if (times) scrollBelowHeader(times);
+  }
+
+  function scrollBelowHeader(el) {
     try {
       const header = document.querySelector('header');
-      const stuck = header && getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().height : 0;
-      const top = root.getBoundingClientRect().top + window.scrollY - stuck - 12;
+      const pos = header && getComputedStyle(header).position;
+      const stuck = pos === 'sticky' || pos === 'fixed' ? header.getBoundingClientRect().height : 0;
+      const top = el.getBoundingClientRect().top + window.scrollY - stuck - 12;
       const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'instant' : 'smooth' });
     } catch (_) { /* прокрутка - удобство, без неё меню всё равно открыто */ }
