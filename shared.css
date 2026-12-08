@@ -3202,3 +3202,12 @@ body.no-scroll .sticky-whatsapp { opacity: 0; pointer-events: none; }
   color: var(--gold-accessible);
   letter-spacing: .2px;
 }
+
+/* Ссылка «Перейти к содержимому»: видна только при фокусе с клавиатуры (WCAG 2.4.1). */
+.skip-link {
+  position: absolute; left: 12px; top: -64px; z-index: 10000;
+  padding: 10px 16px; background: var(--dark, #1a1a1a); color: #fff;
+  font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2;
+  text-decoration: none; border-radius: 2px;
+}
+.skip-link:focus { top: 12px; outline: 2px solid var(--gold, #c9a84c); outline-offset: 2px; }
