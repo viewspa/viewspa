@@ -377,7 +377,7 @@
             ? 'To book, open viewspa.miami, pick a date and time with Ivan, and enter the code in &ldquo;Package or gift certificate code&rdquo;. One session comes off automatically.'
             : 'To book, open viewspa.miami, pick a date and time, and enter the code in &ldquo;Package or gift certificate code&rdquo;.'}</p>
           <div class="gc-foot">
-            <p class="gc-addr">20200 W Dixie Hwy, STE 1105B<br>Aventura, FL 33180 &middot; (754) 202-6666</p>
+            <p class="gc-addr">20200 W Dixie Hwy, STE 1105B<br>Miami, FL 33180 &middot; (754) 202-6666</p>
             <p class="gc-codebox">
               <span class="gc-code-lbl">Gift code</span>
               <span class="gc-code">in your email</span>
