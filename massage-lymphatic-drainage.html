@@ -67,9 +67,15 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
           "opens": "09:00",
-          "closes": "20:00"
+          "closes": "21:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday"],
+          "opens": "09:00",
+          "closes": "19:00"
         }
       ]
     },
@@ -312,7 +318,7 @@
       <div>
         <p class="footer-heading">Book</p>
         <div class="footer-links">
-          <span>Mon-Sat: 9 AM - 8 PM</span>
+          <span>Mon-Fri: 9 AM - 9 PM · Sat: 9 AM - 7 PM</span>
           <a href="tel:+17542026666">+1 (754) 202-6666</a>
         </div>
         <a href="/booking?category=massage" class="btn btn-gold btn-footer" data-track="booking">Book in 60 Seconds</a>

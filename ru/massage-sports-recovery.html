@@ -69,9 +69,15 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
           "opens": "09:00",
-          "closes": "20:00"
+          "closes": "21:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday"],
+          "opens": "09:00",
+          "closes": "19:00"
         }
       ]
     },
@@ -294,7 +300,7 @@
       <div>
         <p class="footer-heading">Запись</p>
         <div class="footer-links">
-          <span>Пн-Сб: 9:00 - 20:00</span>
+          <span>Пн-Пт: 9:00-21:00 · Сб: 9:00-19:00</span>
           <a href="tel:+17542026666">+1 (754) 202-6666</a>
         </div>
         <a href="/booking?service=total-body-restoration&amp;master=ivan" class="btn btn-gold btn-footer" data-track="booking">Запись за 60 секунд</a>
