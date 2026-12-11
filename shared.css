@@ -2977,6 +2977,9 @@ body.no-scroll .sticky-whatsapp { opacity: 0; pointer-events: none; }
 @media (max-width: 600px) {
   .hero-pick { max-width: none; }
   .hero-pick-item { font-size: 13.5px; padding: 10px 12px; }
+  /* Сетка 2x2 одинаковой ширины вместо «три и одна» */
+  .hero-pick-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-pick-item { justify-content: center; text-align: center; }
 }
 
 /* ── Главная: акцент цветом, а не наклоном ────────────────────────
@@ -3211,3 +3214,28 @@ body.no-scroll .sticky-whatsapp { opacity: 0; pointer-events: none; }
   text-decoration: none; border-radius: 2px;
 }
 .skip-link:focus { top: 12px; outline: 2px solid var(--gold, #c9a84c); outline-offset: 2px; }
+
+/* Четыре кнопки «что беспокоит» на широком экране - в одну строку:
+   три и одна внизу выглядели случайно. На телефоне остаётся сетка 2x2. */
+@media (min-width: 601px) {
+  .hero-pick-row { gap: 6px; }
+  .hero-pick-item { padding: 10px 12px; white-space: nowrap; }
+}
+
+/* Строка «какой массаж» под заголовком: чуть ярче и плотнее остального текста hero,
+   названия техник выделены. */
+.page-hero-inner p.hero-what { color: #fff; font-weight: 400; max-width: 44ch; }
+.page-hero-inner p.hero-what strong { font-weight: 600; }
+.page-hero-inner p.hero-what { text-wrap: balance; }
+
+/* ── Hero массажа: убрать лишнее ─────────────────────────────────
+   Кнопки-зоны - единственное, что здесь нужно нажать, поэтому рамка
+   вокруг них и капс в подписях убраны: коробка в коробке и строка
+   «A · B · C» заглавными читались как шаблон. */
+.massage-hero .eyebrow { text-transform: none; letter-spacing: .02em; font-size: 14px; font-weight: 500; }
+.massage-hero .hero-price-callout.hero-pick { background: none; border: 0; padding: 0; gap: 12px; margin: 18px 0 14px; }
+.massage-hero .hero-pick-label { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; color: #fff; }
+.massage-hero .hero-pick-item { background: rgba(12,10,6,.4); border-color: rgba(226,196,120,.6); }
+.massage-hero .hero-pick-item:hover,
+.massage-hero .hero-pick-item:focus-visible { background: rgba(226,196,120,.2); }
+.massage-hero .hero-price-sub { text-transform: none; letter-spacing: 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.8); max-width: 44ch; }
