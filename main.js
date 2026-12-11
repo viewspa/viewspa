@@ -160,48 +160,6 @@
     });
   }
 
-  /* Massage availability / urgency */
-  function getAvailabilityMessages(){
-    const now=new Date();
-    const day=now.getDay();
-    const hour=now.getHours();
-    const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    const tomorrowName=dayNames[(day + 1) % 7];
-
-    if(day === 0){
-      return [
-        { headline: `Tomorrow: Morning and afternoon openings`, sub: `${tomorrowName} booking is open now · Instant confirmation online` },
-        { headline: `This week fills quickly`, sub: `Reserve your preferred time before evening spots are gone` }
-      ];
-    }
-
-    if(hour < 11){
-      return [
-        { headline: `Today: Morning and afternoon availability`, sub: `Same-day massage may still be available · Book in 60 seconds` },
-        { headline: `Tomorrow: Prime time opens now`, sub: `Secure a time that fits your schedule before it fills` }
-      ];
-    }
-
-    if(hour < 15){
-      return [
-        { headline: `Today: Limited afternoon availability`, sub: `A good window for same-day neck, back, or shoulder relief` },
-        { headline: `Tomorrow: More flexible times available`, sub: `Reserve now for the best appointment options` }
-      ];
-    }
-
-    if(hour < 19){
-      return [
-        { headline: `Today: Final openings this evening`, sub: `If you want same-day relief, now is the time to book` },
-        { headline: `Tomorrow: Morning slots go first`, sub: `Book ahead to lock in a convenient time` }
-      ];
-    }
-
-    return [
-      { headline: `Tomorrow: Early availability is open`, sub: `Tonight is the best time to reserve before the day fills up` },
-      { headline: `This week: Limited evening spots`, sub: `Instant confirmation · Free parking · Easy online booking` }
-    ];
-  }
-
   /* Раньше здесь «следующее свободное время» вычислялось из часов на
      компьютере посетителя: до 19:00 в будни - «today», иначе «tomorrow».
      Расписание не спрашивалось ни разу, то есть надпись могла обещать
@@ -220,28 +178,9 @@
     const sub=document.getElementById('availability-sub');
     if(!banner || !headline || !sub) return;
 
-    // Эти сообщения написаны только по-английски, а страница бывает русской
-    // и испанской - там в разметке лежит свой заголовок, и затирать его
-    // чужим языком нельзя. Плюс сами сообщения выдуманы из часов: если
-    // настоящее расписание не придёт, честнее оставить статичный текст.
-    const lang = (document.documentElement.lang || 'en').slice(0, 2);
-    if(lang !== 'en'){ updateServiceAvailability(); return; }
-
-    const messages=getAvailabilityMessages();
-    let index=0;
-
-    function renderMessage(){
-      headline.textContent = messages[index].headline;
-      sub.textContent = messages[index].sub;
-    }
-
-    renderMessage();
-    // Ротацию держим в переменной: как только придёт настоящее расписание,
-    // она останавливается, иначе через 5 секунд затрёт живые данные выдуманными.
-    if(messages.length > 1){
-      window.__vsBannerTimer = setInterval(()=>{ index = (index + 1) % messages.length; renderMessage(); }, 5000);
-    }
-
+    // Раньше здесь крутились выдуманные по часам посетителя сообщения
+    // («мест мало», «вечерние окна расходятся»). Теперь текст в разметке
+    // нейтральный, а настоящее время подставляет initMasterAvailability.
     updateServiceAvailability();
   }
 
