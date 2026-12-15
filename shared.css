@@ -3239,3 +3239,9 @@ body.no-scroll .sticky-whatsapp { opacity: 0; pointer-events: none; }
 .massage-hero .hero-pick-item:hover,
 .massage-hero .hero-pick-item:focus-visible { background: rgba(226,196,120,.2); }
 .massage-hero .hero-price-sub { text-transform: none; letter-spacing: 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.8); max-width: 44ch; }
+
+/* Переключатель языка: неактивные языки были серыми с прозрачностью .65,
+   контраст ниже 4,5:1 (замечание PageSpeed). Цвет плотнее, прозрачность снята;
+   текущий язык по-прежнему темнее и выделяется. */
+.lang-switch a { color: #6E685E; opacity: 1; }
+.lang-switch a:hover { color: var(--gold-accessible); }

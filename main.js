@@ -394,6 +394,33 @@
     });
   }
 
+  /* Фоновые видео весят 1,5-4 МБ и стоят глубоко на странице. Раньше autoplay
+     тянул файл сразу у каждого посетителя, даже если он дальше первого
+     экрана не листал. Теперь адрес лежит в data-src и подставляется, когда
+     блок подходит к экрану; до этого виден постер. */
+  function initLazyVideos(){
+    const vids = Array.prototype.slice.call(document.querySelectorAll('video.bg-video'));
+    if(!vids.length) return;
+    function load(v){
+      if(v.dataset.vsLoaded) return;
+      v.dataset.vsLoaded = '1';
+      v.querySelectorAll('source[data-src]').forEach((s) => { s.src = s.getAttribute('data-src'); });
+      try { v.load(); } catch (_) {}
+    }
+    function play(v){ const p = v.play(); if(p && p.catch) p.catch(() => {}); }
+    if(!('IntersectionObserver' in window)){ vids.forEach((v) => { load(v); play(v); }); return; }
+    const near = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if(e.isIntersecting){ load(e.target); near.unobserve(e.target); } });
+    }, { rootMargin: '400px 0px' });
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if(e.isIntersecting){ load(e.target); play(e.target); }
+        else if(e.target.dataset.vsLoaded){ e.target.pause(); }
+      });
+    }, { threshold: 0.2 });
+    vids.forEach((v) => { near.observe(v); seen.observe(v); });
+  }
+
   /* Fade-in on scroll.
      Контент по умолчанию видим: скрывает его CSS-класс .js-reveal, который
      навешивается только если JS жив и пользователь не просил убрать анимации.
@@ -578,6 +605,7 @@
     initReviewAvatars();
     initBookingPills();
     initVideoRotators();
+    initLazyVideos();
     initScrollReveal();
     initMasterAvailability();
   });
