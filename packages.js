@@ -625,7 +625,8 @@
           <div style="margin-top:8px">Your code:</div>
           <div style="font-size:22px;letter-spacing:2px"><b>${code}</b></div>
         </div>
-        <p class="bk-sub">Save this code. Use it at booking (for packages) or share it (gift certificate). A copy was sent to your email.</p>
+        <button type="button" class="btn btn-dark" data-act="copy-code" data-code="${code}" style="margin:0 0 12px">Copy code</button>
+        <p class="bk-sub">Save this code - take a screenshot or copy it now. Use it at booking (for packages) or share it (gift certificate). ${res.emailSent === false ? 'We could not send the email, so keep this page.' : 'A copy is on its way to your email. If you do not see it in a few minutes, check Spam or Promotions.'}</p>
         <a href="booking.html" class="btn btn-gold" style="display:inline-block">Book a session</a>
         <button class="btn btn-dark" data-act="home" style="margin-left:8px">Buy another</button>
       </div>`;
@@ -666,6 +667,12 @@
     const t = e.target.closest('[data-act]');
     if (!t) return;
     const act = t.dataset.act;
+    if (act === 'copy-code') {
+      const c = t.getAttribute('data-code') || '';
+      const ok = () => { t.textContent = 'Copied'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(ok, () => {});
+      return;
+    }
     if (act === 'home') return renderHome();
     if (act === 'buy-pkg') { const p = state.packages.find((x) => x.id === t.dataset.id); return renderPurchase('package', p); }
     if (act === 'buy-cert') {
