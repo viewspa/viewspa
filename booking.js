@@ -147,7 +147,15 @@
       });
     } catch (_) {}
   }
+  // Метка клика для заметки к брони. Берём из первого касания, которое
+  // analytics.js записывает на ЛЮБОЙ странице (vs_src): реклама ведёт на
+  // /massage, а не на запись, и отдельный vs_gclid там не пишется. Он остаётся
+  // запасным вариантом на случай, если первое касание не сохранилось.
   function storedClickId(k) {
+    try {
+      const src = typeof window.vsSource === 'function' ? window.vsSource() : null;
+      if (src && src[k]) return src[k];
+    } catch (_) {}
     try {
       const o = JSON.parse(localStorage.getItem('vs_' + k) || 'null');
       if (!o || Date.now() - o.t > 90 * 86400000) return null; // окно 90 дней
