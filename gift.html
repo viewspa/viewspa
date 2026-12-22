@@ -26,6 +26,7 @@
     --paper: #fbf9f5;
     --muted: #6b6459;
     --line: rgba(201, 168, 76, .4);
+    --gc-w: 560px;
   }
   * { box-sizing: border-box; }
   body {
@@ -37,10 +38,33 @@
 
   /* Сама карточка описана в gift-card.css - она общая со страницей
      покупки, чтобы покупатель видел ровно то, что получит адресат. */
-  .gc { max-width: 560px; }
+  /* Процентные отступы карточки считаются от ширины родителя. Раньше родителем
+     было всё тело страницы (1280px на компьютере), и содержимое сжималось в
+     узкую колонку посередине. Обёртка задаёт ту же ширину, что у карточки. */
+  .gc-wrap { width: 100%; max-width: var(--gc-w); }
+  .gc { max-width: none; }
+
+  /* Телефон: макет 528x408 там слишком тесен. Карточка вырастает по высоте,
+     адрес встаёт над кодом, подписи крупнее 8px, ветка не лезет на сумму. */
+  @media (max-width: 560px) {
+    .gc { gap: 14px; padding-top: 15%; padding-bottom: 9%; }
+    .gc .gc-sprig { top: 4cqw; width: 26cqw; }
+    .gc .gc-howto, .gc .gc-addr { font-size: 10.5px; }
+    .gc .gc-code-lbl, .gc .gc-name-lbl { font-size: 9.5px; }
+    .gc .gc-name-lbl { width: 44px; }
+    .gc .gc-amount-sub, .gc .gc-kicker { font-size: 9.5px; }
+    .gc .gc-kicker { letter-spacing: .14em; white-space: normal; }
+    .gc .gc-head-right { max-width: 52%; }
+    .gc .gc-amount-sub { text-align: right; line-height: 1.3; }
+    .gc .gc-code { font-size: 14px; }
+    .gc .gc-name-val { font-size: 15px; }
+    .gc .gc-msg { font-size: 13px; }
+    .gc .gc-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .gc .gc-codebox { align-items: flex-start; }
+  }
 
   /* ── Служебное: не попадает на печать ──────────────────────── */
-  .tools { max-width: 560px; width: 100%; margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .tools { max-width: var(--gc-w); width: 100%; margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
   .btn {
     flex: 1 1 150px; font: inherit; font-size: 14px; font-weight: 600;
     padding: 13px 18px; border-radius: 9px; cursor: pointer; text-align: center;
@@ -49,26 +73,31 @@
   .btn-ghost { background: transparent; color: var(--ink); }
   .btn:hover { opacity: .88; }
   .note {
-    max-width: 560px; width: 100%; margin-top: 18px; font-size: 13px;
+    max-width: var(--gc-w); width: 100%; margin-top: 18px; font-size: 13px;
     color: var(--muted); line-height: 1.6; text-align: center;
   }
   .state {
-    max-width: 560px; width: 100%; margin-top: 16px; padding: 13px 15px;
+    max-width: var(--gc-w); width: 100%; margin-top: 16px; padding: 13px 15px;
     border-radius: 9px; font-size: 14px; text-align: center;
   }
   .state.bad { background: #fdf3f3; border: 1px solid #f0c9c9; color: #a33; }
   .state.part { background: #fff8e8; border: 1px solid #f0dfb4; color: #8a6d1f; }
 
+  /* Большой экран: карточка 560px выглядела игрушечной, подписи были по 8px. */
+  @media (min-width: 900px) { :root { --gc-w: 720px; } }
+
   @media print {
     body { background: #fff; padding: 0; display: block; }
     .tools, .note, .state { display: none !important; }
-    .gc { max-width: 100%; margin: 0 auto; }
+    .gc-wrap { max-width: 100%; }
+    .gc { margin: 0 auto; }
     @page { margin: 14mm; }
   }
 </style>
 </head>
 <body>
 
+<div class="gc-wrap">
 <div class="gc gc-botanical" id="cert" hidden>
   <div class="gc-deco" aria-hidden="true">
   <span class="gc-f1"></span>
@@ -138,6 +167,7 @@
       <span class="gc-code" id="code"></span>
     </p>
   </div>
+</div>
 </div>
 
 <div class="state" id="status">Loading your certificate…</div>
