@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://viewspa.miami/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://viewspa.miami/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://viewspa.miami/massage</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://viewspa.miami/massage"/>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://viewspa.miami/manicure</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://viewspa.miami/manicure"/>
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://viewspa.miami/ru/massage</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://viewspa.miami/massage"/>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://viewspa.miami/ru/manicure</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://viewspa.miami/manicure"/>
@@ -343,7 +343,7 @@
   </url>
   <url>
     <loc>https://viewspa.miami/es/massage</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://viewspa.miami/massage"/>
@@ -353,7 +353,7 @@
   </url>
   <url>
     <loc>https://viewspa.miami/es/manicure</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://viewspa.miami/manicure"/>

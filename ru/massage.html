@@ -33,7 +33,7 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></noscript>
 <!-- Fon pervogo ekrana zadan v CSS: bez etoy stroki brauzer uznaet
      o nem tol'ko posle razbora stiley i kachaet ego vtorym zahodom. -->
-<link rel="preload" as="image" href="../img/mass.webp" type="image/webp">
+<link rel="preload" as="image" href="../img/mass.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="../shared.css">
 <style>
   .related-block{margin-top:32px;text-align:center}
@@ -461,7 +461,7 @@
 
 <!-- ВИДЕО -->
 <section class="video-vibe-sec" aria-label="Видео лечебного массажа">
-  <video class="bg-video" autoplay muted loop playsinline webkit-playsinline poster="../img/qqq.webp" preload="none" aria-label="Сеанс лечебного массажа в View Spa Aventura" title="Сеанс массажа View Spa">
+  <video class="bg-video" autoplay muted loop playsinline webkit-playsinline data-poster="../img/qqq.webp" preload="none" aria-label="Сеанс лечебного массажа в View Spa Aventura" title="Сеанс массажа View Spa">
     <source data-src="../video/videom.mp4" type="video/mp4">
     <track kind="captions" srclang="ru" label="Русский">
   </video>

@@ -404,6 +404,7 @@
     function load(v){
       if(v.dataset.vsLoaded) return;
       v.dataset.vsLoaded = '1';
+      if(v.dataset.poster) v.poster = v.dataset.poster;
       v.querySelectorAll('source[data-src]').forEach((s) => { s.src = s.getAttribute('data-src'); });
       try { v.load(); } catch (_) {}
     }

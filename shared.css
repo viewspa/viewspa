@@ -1834,7 +1834,7 @@ footer .logo img { height: 64px; width: 64px; aspect-ratio: 1 / 1; display: bloc
 .award-link:hover { background: rgba(212,175,55,.08); }
 .sterile-copy { font-size: 16px; color: rgba(255,255,255,.6); line-height: 1.7; max-width: 600px; }
 .svc-duration-block { display: block; }
-.page-hero-manicure { background: url('img/mani.jpg') center/cover no-repeat; }
+.page-hero-manicure { background: url('img/mani.webp') center/cover no-repeat; }
 .booking-loading-title { font-size: 18px; }
 .booking-loading-note { font-size: 15px; color: #aaa; }
 
