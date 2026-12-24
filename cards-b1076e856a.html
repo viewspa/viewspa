@@ -121,6 +121,11 @@
   .ad-issue[open] > summary { border-bottom: 1px solid var(--border); }
   .ad-issue-body { padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; align-items: end; }
   .ad-field { display: flex; flex-direction: column; gap: 5px; }
+  .ad-field[hidden] { display: none; }
+  /* Карточка подарка - на всю ширину формы, а не в одной колонке сетки. */
+  #iss-gift-wrap { grid-column: 1 / -1; width: 100%; max-width: 560px; justify-self: start; }
+  #iss-gift-wrap[hidden] { display: none; }
+  #iss-result { grid-column: 1 / -1; }
   .ad-field label { font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--mid); font-weight: 700; }
   .ad-opt { text-transform: none; letter-spacing: 0; font-weight: 400; font-style: italic; }
   .ad-field input, .ad-field select {
