@@ -477,7 +477,7 @@
         <button class="bk-back" data-act="home">‹ Back</button>
         <span class="eyebrow">Checkout</span>
         <h2 class="bk-title">${title}</h2>
-        <p class="bk-sub">Pay securely by card. You'll get a code instantly.</p>
+        <p class="bk-sub">Pay securely by card. Your code appears on the next screen and is emailed to you. The email can land in <b>Spam or Promotions</b>, so look there if you don't see it.</p>
         <form id="pay-form" class="bk-form">
           <label>Full name<input name="name" required autocomplete="name"></label>
           <label>Email<input name="email" type="email" required autocomplete="email"></label>
@@ -626,7 +626,10 @@
           <div style="font-size:22px;letter-spacing:2px"><b>${code}</b></div>
         </div>
         <button type="button" class="btn btn-dark" data-act="copy-code" data-code="${code}" style="margin:0 0 12px">Copy code</button>
-        <p class="bk-sub">Save this code - take a screenshot or copy it now. Use it at booking (for packages) or share it (gift certificate). ${res.emailSent === false ? 'We could not send the email, so keep this page.' : 'A copy is on its way to your email. If you do not see it in a few minutes, check Spam or Promotions.'}</p>
+        <p class="bk-sub">Save this code - take a screenshot or copy it now. Use it at booking (for packages) or share it (gift certificate).</p>
+        ${res.emailSent === false
+          ? '<div class="bk-spam-note" style="border:2px solid #B8860B;background:#FBF4E2;border-radius:10px;padding:14px 16px;margin:0 0 18px;color:#2B2620;font-size:16px;line-height:1.45"><b>We could not send the email.</b> Keep this page or take a screenshot of the code.</div>'
+          : '<div class="bk-spam-note" style="border:2px solid #B8860B;background:#FBF4E2;border-radius:10px;padding:14px 16px;margin:0 0 18px;color:#2B2620;font-size:16px;line-height:1.45"><b>Check your Spam and Promotions folders.</b> A copy of this code is on its way to your email, but Gmail and Yahoo often put it there. Found it? Move it to your inbox and reply "got it".</div>'}
         <a href="booking.html" class="btn btn-gold" style="display:inline-block">Book a session</a>
         <button class="btn btn-dark" data-act="home" style="margin-left:8px">Buy another</button>
       </div>`;
