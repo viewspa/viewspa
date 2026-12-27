@@ -336,6 +336,16 @@
     </div>
   </details>
 
+  <details class="ad-issue" data-tab="clients" id="ad-flagged" hidden>
+    <summary>Помеченные клиенты</summary>
+    <div class="ad-rev-body">
+      <p class="ad-gaps-intro">Все, кому ты сам поставил метку «отменял поздно», за всё время. Свежие сверху.
+        Когда такой клиент записывается, приходит письмо с предупреждением. Клиент метку не видит.</p>
+      <button class="btn btn-dark" id="flg-load" type="button">Обновить</button>
+      <div id="flg-out"></div>
+    </div>
+  </details>
+
   <details class="ad-issue" data-tab="clients" id="ad-trouble" hidden>
     <summary>Кто отменял и переносил</summary>
     <div class="ad-rev-body">
@@ -762,6 +772,7 @@
       $('ad-pkg').hidden = false;
       $('ad-gaps').hidden = false;
       $('ad-hist').hidden = false;
+      $('ad-flagged').hidden = false;
       $('ad-trouble').hidden = false;
       $('ad-wait').hidden = false;
       $('ad-src').hidden = false;
@@ -1291,6 +1302,50 @@
     btn.disabled = false; btn.textContent = was;
   });
 
+  // ── Помеченные вручную ───────────────────────────────────────────
+  // Грузится сам при раскрытии блока и после каждой новой метки.
+  function flaggedPerson(p) {
+    var f = p.flag;
+    return '<div class="cl-card flagged">' +
+      '<div class="cl-top">' +
+        '<p class="cl-name">' + esc(p.name || (p.missing ? 'Клиента больше нет в Square' : 'Square не ответил, имя не загрузилось')) + '</p>' +
+        '<span class="cl-badge">отменял поздно</span>' +
+      '</div>' +
+      '<p class="cl-contact">' +
+        (p.phone ? '<a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a>' : 'телефона нет') +
+        ' · ' +
+        (p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : 'почты нет') +
+      '</p>' +
+      '<p class="cl-flagline"><b>Отмечен ' + histWhen(f.at) + '.</b>' + (f.note ? ' ' + esc(f.note) : '') + '</p>' +
+      '<div class="cl-act">' +
+        '<button type="button" class="btn btn-dark cl-flag" data-id="' + esc(p.id) + '" data-on="0" data-from="flg">Снять метку</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  async function loadFlagged() {
+    var btn = $('flg-load'), was = 'Обновить';
+    btn.disabled = true; btn.textContent = 'Загружаю…';
+    showError('');
+    try {
+      var res = await fetch(API + '/api/admin/flagged-list', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Secret': $('ad-secret').value.trim() },
+        body: '{}',
+      });
+      var d = await res.json().catch(function () { return {}; });
+      if (!res.ok) throw new Error(d.error || ('Не получилось (' + res.status + ')'));
+      $('flg-out').innerHTML = d.found
+        ? '<p class="ad-gaps-note">Помечено: <b>' + d.found + '</b></p>' + d.people.map(flaggedPerson).join('')
+        : '<p class="ad-gaps-note">Пока никто не помечен. Метку можно поставить в блоках «Кто отменял и переносил» и «История записей клиента».</p>';
+    } catch (e) {
+      showError(e.message);
+    }
+    btn.disabled = false; btn.textContent = was;
+  }
+  $('flg-load').addEventListener('click', loadFlagged);
+  $('ad-flagged').addEventListener('toggle', function () { if (this.open) loadFlagged(); });
+
   // ── Лист ожидания ────────────────────────────────────────────────
   // Заявки клиентов, которые не нашли время. Письма им уходят сами; здесь
   // видно, кто ждёт, сколько раз ему уже писали, и можно убрать заявку.
@@ -1375,7 +1430,8 @@
       if (!res.ok) throw new Error(d.error || ('Не получилось (' + res.status + ')'));
       // Перечитываем тот список, из которого нажали: карточка перерисуется
       // с настоящим состоянием из базы, а не с нарисованным на глаз.
-      $(b.dataset.from === 'trb' ? 'trb-load' : 'hist-load').click();
+      if (b.dataset.from !== 'flg') $(b.dataset.from === 'trb' ? 'trb-load' : 'hist-load').click();
+      if ($('ad-flagged').open) loadFlagged();
     } catch (err) {
       showError(err.message);
       b.disabled = false; b.textContent = was;
