@@ -371,7 +371,7 @@
           </ol>
           <p class="gc-sessions-note">Each visit is stamped here automatically &mdash;
             the card above is live, so it always shows what is left.</p>` : `
-          <textarea class="gc-msg" name="message" rows="1" maxlength="120"
+          <textarea class="gc-msg" name="message" rows="1" maxlength="200"
                     placeholder="a line for them (optional)"></textarea>`}
           <p class="gc-howto">${pkg
             ? 'To book, open viewspa.miami, pick a date and time with Ivan, and enter the code in &ldquo;Package or gift certificate code&rdquo;. One session comes off automatically.'
@@ -387,6 +387,7 @@
 
         ${pkg ? `
         <input type="hidden" name="design" value="formal">` : `
+        <p class="gc-left" role="status" hidden></p>
         <div class="gc-picker" role="group" aria-label="Card design">
           ${GIFT_DESIGNS.map((d, i) => `
             <button type="button" class="gc-swatch gc-swatch-${d.id}"
@@ -418,8 +419,17 @@
     function fitMessage() {
       const t = form.querySelector('[name="message"]');
       if (!t) return;
+      t.classList.toggle('gc-long', t.value.length > 120);
       t.style.height = 'auto';
       t.style.height = t.scrollHeight + 'px';
+      // Поле молча обрезает лишнее, поэтому предупреждаем заранее.
+      const hint = form.querySelector('.gc-left');
+      const left = t.maxLength - t.value.length;
+      if (!hint) return;
+      hint.hidden = left > 20;
+      hint.textContent = left > 0
+        ? `${left} character${left === 1 ? '' : 's'} left in your message`
+        : 'Your message is full (200 characters). Please check how it ends.';
     }
 
     const line1 = card.querySelector('.gc-occ-1');

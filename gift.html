@@ -58,7 +58,7 @@
     .gc .gc-amount-sub { text-align: right; line-height: 1.3; }
     .gc .gc-code { font-size: 14px; }
     .gc .gc-name-val { font-size: 15px; }
-    .gc .gc-msg { font-size: 13px; }
+    .gc .gc-msg, .gc .gc-msg.gc-long { font-size: 13px; }
     .gc .gc-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
     .gc .gc-codebox { align-items: flex-start; }
   }
@@ -285,7 +285,7 @@
         $('amountSub').textContent = 'Nails or massage';
       }
 
-      if (d.message) { $('msg').textContent = d.message; $('msg').hidden = false; }
+      if (d.message) { $('msg').textContent = d.message; $('msg').hidden = false; $('msg').classList.toggle('gc-long', d.message.length > 120); }
 
       if (d.forName) { $('forName').textContent = d.forName; $('forBox').hidden = false; $('names').hidden = false; }
       if (d.fromName) { $('fromName').textContent = d.fromName; $('fromBox').hidden = false; $('names').hidden = false; }

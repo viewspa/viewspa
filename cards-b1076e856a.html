@@ -2304,11 +2304,12 @@
           '<label class="gc-name"><span class="gc-name-lbl">From</span>' +
             '<input class="gc-name-val" id="iss-from" maxlength="40" placeholder="buyer name" autocomplete="off"></label>' +
         '</div>' +
-        '<textarea class="gc-msg" id="iss-msg" rows="1" maxlength="120" placeholder="a line for them (optional)"></textarea>' +
+        '<textarea class="gc-msg" id="iss-msg" rows="1" maxlength="200" placeholder="a line for them (optional)"></textarea>' +
         '<p class="gc-howto">To book, open viewspa.miami, pick a date and time, and enter the code in &ldquo;Package or gift certificate code&rdquo;.</p>' +
         '<div class="gc-foot"><p class="gc-addr">20200 W Dixie Hwy, STE 1105B<br>Aventura, FL 33180 &middot; (754) 202-6666</p>' +
           '<p class="gc-codebox"><span class="gc-code-lbl">Gift code</span><span class="gc-code">after issuing</span></p></div>' +
       '</div>' +
+      '<p class="gc-left" id="iss-left" role="status" hidden></p>' +
       '<div class="gc-picker" role="group" aria-label="Card design">' +
         GC_DESIGNS.map(function (d, i) {
           return '<button type="button" class="gc-swatch gc-swatch-' + d[0] + '" data-design="' + d[0] +
@@ -2330,9 +2331,14 @@
       mark.hidden = !occ.path;
     }
     function fit() {
-      var t = $('iss-msg');
+      var t = $('iss-msg'), left = 200 - t.value.length;
+      t.classList.toggle('gc-long', t.value.length > 120);
       t.style.height = 'auto';
       t.style.height = t.scrollHeight + 'px';
+      $('iss-left').hidden = left > 20;
+      $('iss-left').textContent = left > 0
+        ? 'Осталось знаков: ' + left
+        : 'Пожелание заполнено (200 знаков). Проверьте, чем оно заканчивается.';
     }
     host.addEventListener('click', function (e) {
       var s = e.target.closest('.gc-swatch');
