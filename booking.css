@@ -623,7 +623,7 @@ a.bk-spec-card:hover::after { transform: translateX(3px); opacity: 1; }
 /* Пометка необязательного поля в форме покупки */
 .bk-opt {
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   color: var(--muted, #6b6b6b);
 }
 

@@ -81,7 +81,7 @@ img { display: block; max-width: 100%; object-fit: cover; }
 /* BRAND NAME - matches logo */
 .brand-name { font-family: var(--font-body); font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
 .sec-title { font-size: clamp(30px, 5vw, 52px); color: var(--dark); margin-bottom: 14px; }
-.sec-title em { font-style: italic; color: var(--gold); }
+.sec-title em { font-style: normal; color: var(--gold); }
 .rule { width: 40px; height: 1px; background: var(--gold); margin: 18px 0; }
 .rule.c { margin: 18px auto; }
 .gold-rule { width: 44px; height: 1px; background: var(--gold); margin: 20px 0; }
@@ -234,11 +234,11 @@ body.no-scroll { overflow: hidden; }
   line-height: 1.04; color: var(--white); letter-spacing: -0.5px;
   margin: 0;
 }
-.hero-h1 em { font-style: italic; color: var(--gold-lt); }
+.hero-h1 em { font-style: normal; color: var(--gold-lt); }
 .hero-slogan {
   font-family: var(--font-display);
   font-size: clamp(15px, 2.4vw, 19px);
-  font-style: italic; font-weight: 300;
+  font-style: normal; font-weight: 300;
   color: rgba(255,255,255,.78); margin: 0;
   max-width: 34ch;
 }
@@ -348,7 +348,7 @@ body.no-scroll { overflow: hidden; }
   font-size: clamp(20px,3vw,28px); color: var(--white);
   margin-bottom: 16px;
 }
-.mid-cta-headline em { font-style: italic; }
+.mid-cta-headline em { font-style: normal; }
 .mid-cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .mid-cta-call { background: transparent; color: var(--white); border-color: rgba(255,255,255,.6); }
 .mid-cta-call:hover { background: rgba(255,255,255,.12); border-color: var(--white); color: var(--white); }
@@ -370,7 +370,7 @@ body.no-scroll { overflow: hidden; }
 .page-hero-inner { position: relative; z-index: 1; padding: 38px 24px; max-width: 620px; }
 .page-hero-inner .eyebrow { color: var(--gold-lt); }
 .page-hero-inner h1 { font-size: clamp(30px, 4.8vw, 54px); font-weight: 300; margin-bottom: 10px; line-height: 1.06; color: var(--white); }
-.page-hero-inner h1 em { font-style: italic; color: var(--gold-lt); }
+.page-hero-inner h1 em { font-style: normal; color: var(--gold-lt); }
 .page-hero-inner p { font-size: 16px; font-weight: 300; color: rgba(255,255,255,.84); line-height: 1.58; margin-bottom: 14px; max-width: 34ch; }
 .page-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
 .btn-wa-text {
@@ -628,7 +628,7 @@ body.no-scroll { overflow: hidden; }
 .team-insta { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.15); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; transition: .25s var(--ease); }
 .team-insta:hover { background: rgba(255,255,255,.3); }
 .team-insta img { width: 16px !important; height: 16px !important; object-fit: contain !important; border-radius: 0 !important; flex-shrink: 0 !important; display: inline-block; margin: 0; }
-.team-quote { font-family: var(--font-display); font-size: 16px; font-style: italic; color: var(--dark); margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--border); opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+.team-quote { font-family: var(--font-display); font-size: 16px; font-style: normal; color: var(--dark); margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--border); opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
 .team-card:hover .team-quote { opacity: 1; transform: translateY(0); }
 @media(max-width: 860px) { .team-grid { grid-template-columns: 1fr; } .team-photo img { height: 280px; } .team-quote { opacity: 1; transform: translateY(0); border-top: 1px solid var(--border); margin-top: 16px; } }
 
@@ -758,7 +758,7 @@ body.no-scroll { overflow: hidden; }
 .sterile-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; }
 .sterile-inner .eyebrow { color: var(--gold-lt); }
 .sterile-inner h2 { font-size: clamp(26px,4vw,44px); color: var(--white); margin-bottom: 24px; }
-.sterile-inner h2 em { font-style: italic; color: var(--gold-lt); }
+.sterile-inner h2 em { font-style: normal; color: var(--gold-lt); }
 
 /* Utility classes extracted from inline styles */
 .eyebrow-gold-lt { color: var(--gold-lt); }
@@ -1018,7 +1018,7 @@ footer { background: var(--dark); padding: 56px 0 32px; }
 .foot-grid, .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
 footer .logo { display: inline-block; margin-bottom: 14px; line-height: 0; }
 footer .logo img { height: 64px; width: 64px; aspect-ratio: 1 / 1; display: block; filter: none; object-fit: contain; }
-.foot-tag, .footer-tagline { font-family: var(--font-display); font-style: italic; font-size: 16px; color: rgba(255,255,255,.62); line-height: 1.5; }
+.foot-tag, .footer-tagline { font-family: var(--font-display); font-style: normal; font-size: 16px; color: rgba(255,255,255,.62); line-height: 1.5; }
 .foot-addr { margin-top: 14px; font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.8; }
 .foot-head, .footer-heading { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
 .foot-links, .footer-links { display: flex; flex-direction: column; gap: 8px; }
@@ -1491,7 +1491,7 @@ footer .logo img { height: 64px; width: 64px; aspect-ratio: 1 / 1; display: bloc
 }
 
 .pain-inner h2 em {
-  font-style: italic;
+  font-style: normal;
   color: var(--gold-lt);
 }
 
@@ -2118,7 +2118,7 @@ body.booking-page {
 .hero-bg-img { object-position: 68% 30%; }
 .hero-inner { max-width: 780px; gap: 14px; padding-top: 58px; padding-bottom: 34px; }
 .hero-h1 { font-size: clamp(32px, 5.2vw, 60px); font-weight: 300; letter-spacing: -.018em; line-height: 1.06; }
-.hero-h1 em { font-style: italic; font-weight: 300; padding-bottom: .08em; }
+.hero-h1 em { font-style: normal; font-weight: 300; padding-bottom: .08em; }
 .hero-slogan { max-width: 40ch; color: rgba(255,255,255,.82); }
 .hero-award { gap: 10px; margin: 4px 0 6px; }
 .hero-award-text { letter-spacing: .09em; font-weight: 500; }
@@ -2335,8 +2335,8 @@ footer .sec-title em { color: var(--gold-lt); }
 .award-link { color: var(--gold-accessible); border-color: rgba(168,132,42,.45); }
 .pg-panel.dark .text-gold-lt,
 .section-dark .text-gold-lt,
-.award-band .text-gold-lt,
-.award-band .award-link,
+.award-bar .text-gold-lt,
+.award-bar .award-link,
 footer .text-gold-lt,
 .cta-band .text-gold-lt,
 .cta-band .award-link { color: var(--gold-lt); border-color: rgba(212,175,55,.4); }
@@ -2348,7 +2348,7 @@ footer .text-gold-lt,
 /* курсив в заголовках на тёмных секциях остаётся светлым золотом */
 .section-dark .sec-title em,
 .cta-band .sec-title em,
-.award-band .sec-title em,
+.award-bar .sec-title em,
 .video-title em { color: var(--gold-lt); }
 
 /* золотая CTA-полоса: белый текст по золоту давал 2.0-2.3:1.
@@ -2375,7 +2375,7 @@ footer .text-gold-lt,
 .svc-dur { color: var(--mid); }
 .svc-info p { color: var(--mid); }
 .cta-band-policy { color: rgba(30,30,30,.78) !important; }
-.svc-note { font-size: 13px; color: var(--mid); margin-top: 8px; font-style: italic; }
+.svc-note { font-size: 13px; color: var(--mid); margin-top: 8px; font-style: normal; }
 
 /* строка доверия переехала из героя в полосу под ним: 4.7 разрешает
    в первом экране не больше пяти блоков, микро-строки выносятся ниже */
@@ -3245,3 +3245,58 @@ body.no-scroll .sticky-whatsapp { opacity: 0; pointer-events: none; }
    текущий язык по-прежнему темнее и выделяется. */
 .lang-switch a { color: #6E685E; opacity: 1; }
 .lang-switch a:hover { color: var(--gold-accessible); }
+
+/* ── Телефон: зоны нажатия не меньше 40x40, вид текста прежний ── */
+@media(max-width: 900px) {
+  .hdr .lang-switch { gap: 0; }
+  .hdr .lang-switch a, .hdr .lang-switch .lang-cur {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px;
+  }
+  .hdr .lang-switch .lang-cur { min-width: 32px; }
+  .hero-award-verify { position: relative; }
+  .hero-award-verify::after { content: ''; position: absolute; inset: -14px -8px; }
+}
+
+/* ── Телефон: короткие карточки команды. Класс is-fold ставит main.js,
+   без скрипта весь текст виден как раньше ── */
+.team-more { display: none; }
+@media(max-width: 860px) {
+  .team-fold { padding-top: 48px; padding-bottom: 48px; }
+  .team-fold .team-grid { margin-top: 24px; gap: 16px; }
+  .is-fold .team-photo img { height: 190px; object-position: center 22%; }
+  .is-fold:nth-child(2) .team-photo img { object-position: center 42%; }
+  .is-fold:nth-child(3) .team-photo img { object-position: center 38%; }
+  .is-fold .team-photo-overlay { padding: 32px 16px 12px; }
+  .is-fold .team-body { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 12px 16px 4px; }
+  .is-fold .team-body > * { grid-column: 1 / -1; order: 3; }
+  .is-fold .team-body > .team-best-for { order: 1; margin: 0; font-size: 14px; line-height: 1.5; }
+  .is-fold .team-body > .team-insta-text { order: 2; grid-column: 1; margin: 0; padding: 0; min-height: 44px; display: flex; align-items: center; }
+  .is-fold .team-body > .team-more { order: 2; grid-column: 2; }
+  .is-fold .team-body > .team-more:nth-child(4) { grid-column: 1; justify-self: start; }
+  .is-fold .team-more {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none;
+    font: 700 13px/1 var(--font-body); color: var(--dark); text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+  }
+  .is-fold:not(.is-open) .team-body > p:first-child, .is-fold:not(.is-open) .team-features { display: none; }
+  .is-fold.is-open .team-features { margin: 12px 0; }
+}
+
+/* ── Курсива на сайте нет: em выделяет цветом, а не наклоном ── */
+em, i, cite, address { font-style: normal; }
+
+/* «Ближайшее время» стоит на тёмном фото: тёмное золото там не читалось */
+.page-hero .hero-next { color: var(--gold-lt); }
+
+/* Кнопка записи на чёрной полосе была чёрной */
+.availability-bar .btn-dark { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+.availability-bar .btn-dark:hover { background: var(--gold-lt); border-color: var(--gold-lt); color: var(--dark); }
+
+/* Телефон: две кнопки в ряд ломали «Book in 60 Seconds» на две строки */
+@media(max-width: 600px) {
+  .page-hero-actions { grid-template-columns: 1fr; }
+}
+
+/* Компьютер: длинным заголовкам страниц дано больше ширины, строк меньше */
+@media(min-width: 1100px) {
+  .page-hero .page-hero-inner h1 { max-width: 660px; text-wrap: balance; }
+}

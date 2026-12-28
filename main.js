@@ -611,3 +611,22 @@
     initMasterAvailability();
   });
 })();
+
+/* Команда на телефоне: лишний текст карточки под кнопкой «Read more».
+   Кнопка есть только там, где её добавили в разметку страницы. */
+(function () {
+  document.querySelectorAll('.team-more').forEach(function (btn) {
+    var card = btn.closest('.team-card'), sec = btn.closest('section');
+    if (!card) return;
+    var label = function (open) {
+      btn.textContent = open ? btn.dataset.less : btn.dataset.more;
+      btn.setAttribute('aria-label', btn.textContent + ': ' + btn.dataset.name);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    card.classList.add('is-fold');
+    if (sec) sec.classList.add('team-fold');
+    btn.hidden = false;
+    label(false);
+    btn.addEventListener('click', function () { label(card.classList.toggle('is-open')); });
+  });
+})();
