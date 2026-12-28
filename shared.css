@@ -158,6 +158,12 @@ nav { display: flex; gap: 16px; align-items: center; }
   .hdr-cta .btn { padding: 11px 14px; font-size: 10px; letter-spacing: .06em; }
   .logo img { height: 40px; width: 40px; }
 }
+/* Самая узкая полоса компьютерного меню: русским пунктам не хватало места */
+@media(min-width: 901px) and (max-width: 980px) {
+  nav { gap: 9px; }
+  .nav-link { font-size: 10px; letter-spacing: .02em; }
+  .hdr-cta .btn { padding: 11px 9px; letter-spacing: .03em; }
+}
 .nav-link:hover, .nav-link.active { color: var(--gold-accessible); border-bottom-color: var(--gold); }
 .hamburger { display: none; cursor: pointer; z-index: calc(var(--z-header) + 10); padding: 8px; border-radius: 4px; transition: background .2s var(--ease); }
 .hamburger:hover { background: rgba(0,0,0,.05); }

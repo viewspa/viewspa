@@ -215,12 +215,10 @@
 }
 
 .gc .gc-msg {
-  /* Две строки — потолок. Пожелание длиннее выдавливало адрес и код,
-     а код на карточке важнее красивой фразы. */
-  max-height: 2.9em;
-  overflow: hidden;
-  flex: 0 1 auto;
-  min-height: 0;
+  /* Пожелание видно целиком. Длину держит поле ввода (120 знаков), на
+     телефоне карточка вырастает по высоте, на широкой места хватает. */
+  flex: none;
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: 'Newsreader', Georgia, serif;
   font-style: normal;
